@@ -1,0 +1,60 @@
+split-vs-split-space | `str.split()` and `str.split(" ")` look the same. Write tests for three inputs where they give different results.
+round-half-even | Python's `round()` uses banker's rounding. Test `round(0.5)`, `round(1.5)`, `round(2.5)`, `round(-0.5)` and `round(2.675, 2)`. Explain the last one in a comment.
+int-parsing | What does `int()` accept ("  42 ", "+7", "1_000") and reject ("4.0", "", "0x10")? Test both sides; use `pytest.raises` for the rejects.
+range-length | Boundary tests for `len(range(start, stop, step))`: negative steps, empty ranges, step larger than the gap.
+zfill | Test `str.zfill`: with a sign ("-42"), when the string is already longer than the width, and with width 0.
+find-vs-index | `str.find` returns -1 and `str.index` raises. Test both when the text is missing, and with start/end bounds.
+max-default-key | Test `max()` with `default=` on an empty list, with `key=`, and prove that on a tie it returns the FIRST item.
+isleap-parametrize | Use `@pytest.mark.parametrize` to test `calendar.isleap` on 8 years, including 1900, 2000, 2024 and 2100.
+shorten | Test `textwrap.shorten`: exactly at the width, one over, a single word longer than the width, a custom placeholder.
+splitext | Test `os.path.splitext` on ".bashrc", "archive.tar.gz", "README" and "folder.v2/file".
+fromisoformat | Test `date.fromisoformat` with three valid strings and three invalid ones (pytest.raises).
+title-surprises | `str.title()` does odd things to "they're" and "2nd place". Write tests that record what it actually does.
+median-variants | On an even-length list, test `statistics.median`, `median_low` and `median_high`. Show the three answers differ.
+fraction-parsing | Test `Fraction("3/4")`, `Fraction(" -1/2 ")`, `Fraction("1.25")`, and that `Fraction("1/0")` raises.
+sorted-property | Hypothesis: for any list of ints, `sorted()` gives an ordered list of the same length with the same items (use Counter).
+sorted-stable | Hypothesis: sort (key, index) pairs by key only. Items with equal keys must keep their input order.
+json-roundtrip | Hypothesis: for dicts of str to int/str/bool/None, `json.loads(json.dumps(d)) == d`.
+base64-roundtrip | Hypothesis: for any bytes, base64 encode then decode gives the bytes back.
+upper-lower | Write the property `s.upper().lower() == s.lower()` and let Hypothesis find a string that breaks it. Keep the counterexample as an @example.
+float-associative | Hypothesis: `Fraction` addition is associative. Then show float addition is NOT, with a counterexample.
+chain-length | Hypothesis: `len(list(itertools.chain(*lists)))` equals the sum of the lengths.
+counter-math | Hypothesis: for Counters with positive counts, `(a + b)[x] == a[x] + b[x]`. Then find where `a - b` drops a key.
+isclose-symmetry | Is `math.isclose(a, b) == math.isclose(b, a)` always true with the default tolerance? Write the property and find out.
+heap-order | Hypothesis: push any list into a heap with `heapq`, pop everything, and you get it sorted.
+indian-commas | Write your own `indian_commas(n)` (1234567 -> "12,34,567") and test it: examples, negatives, and a property that removing commas gives str(n).
+split-bill | Write `split_bill(total_paise, people)`: shares differ by at most 1 paisa and add up to exactly the total. Property-test both rules.
+pan-format | Write `is_valid_pan(s)` for the format AAAAA9999A. One example test per rule, plus wrong lengths and lowercase.
+nights-between | Write `nights_between(checkin, checkout)`. Boundary tests: same day, across a month end, across 29 Feb 2028.
+parse-duration | Write `parse_duration("1h30m")` -> minutes. Test each unit, both orders, and bad input.
+chunk | Write `chunk(lst, n)`. Properties: joining the chunks gives the input; every chunk has at most n items; only the last can be short.
+run-length | Write run-length encode/decode ("aaab" -> [("a",3),("b",1)]). Property: decode(encode(s)) == s.
+clamp | Write `clamp(x, lo, hi)`. Properties: result is between lo and hi; unchanged when already inside. Decide and test what lo > hi does.
+mutate-split-bill | Break your split_bill on purpose (change one operator). Does a test fail? Write down which one, then undo the break.
+mutate-nights | Change a `<` to `<=` in nights_between. If no test fails, add the test that catches it.
+fake-abs | Write tests for `abs()` that the fake `lambda x: x` would PASS. Then fix the suite so the fake fails.
+prime-traps | Write `is_prime` tests that reject three wrong versions: one says 1 is prime, one misses 2, one checks up to sqrt(n) exclusive.
+reject-clamps | Write three wrong versions of clamp in the test file. Show your clamp tests reject all three.
+equivalent-mutant | Find a change to your `chunk` that never changes its output. Explain in a comment why no test can catch it.
+slugify-spec | Write a 5-rule spec for `slugify(title)` in a docstring FIRST, then exactly one test per rule.
+format-inr | Spec `format_inr(paise)` -> "₹1,234.50": decide negatives, zero and lakh grouping. Test every sentence of your spec.
+dedupe-ambiguity | "Remove duplicates from a list" is ambiguous. Write tests that pin down: is order kept, and which duplicate stays?
+docstring-rubric | Write 5 pass/fail rules for grading a docstring. Apply them to two stdlib functions as asserted data in a test.
+dedent-from-docs | Test `textwrap.dedent` from its documentation only. Note any sentence in the docs you couldn't test.
+parse-bool | Spec and test `parse_bool`: which strings mean True/False, is it case-insensitive, and what error for "maybe"?
+digit-kinds | Compare `isdigit`, `isdecimal`, `isnumeric` on "²", "½" and "٣". Record the full table as parametrized tests.
+brute-force-diff | Differential test: your split_bill against a slow brute-force version, for every total under 500 and 1-6 people.
+dst-jump | With `zoneinfo`, add `timedelta(hours=24)` across a DST change (e.g. America/New_York in March). What happens? Test it.
+nan-behaviour | Document how `float("nan")` behaves in `==`, `in`, `max` and `sorted`, as tests.
+decimal-rounding | Test `Decimal` rounding: ROUND_HALF_UP vs ROUND_HALF_EVEN on 2.5, 3.5 and -2.5.
+unicode-length | Test `len("नमस्ते")`, and its NFC vs NFD lengths with `unicodedata.normalize`.
+dict-order | Write a test that relies on dict order. Is it flaky? Explain in a comment why not, since Python 3.7.
+seeded-random | Write a test using `random` that sometimes fails. Then make it deterministic with a seeded `random.Random`.
+fake-clock | A function uses `datetime.now()`. Rewrite it to take the clock as an argument, and test it with fixed times.
+derandomize | Run one of your Hypothesis tests with and without `@settings(derandomize=True)`. Record what changes in a comment.
+no-sleep | A test waits with `time.sleep(1)`. Rewrite it so it doesn't sleep but still tests the same thing.
+order-dependent | Write two tests that pass alone but fail together because they share a global. Then fix them.
+add-a-property | Re-read your property days (15-24). Add one property you missed to any of them, here.
+show-your-working | Pick your weakest earlier test. Rewrite it here with the arithmetic or reason shown beside every expected value.
+humanize-intcomma | Write tests for `humanize.intcomma` using only its docstring (humanize is already installed in this repo). Include one case the docstring does not mention.
+best-bug | Write a short docstring test about the best bug your tests found this month, with that bug as the test.
